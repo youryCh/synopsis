@@ -95,7 +95,9 @@
 ```
 
 ## Mixins
-Позволяет переиспользовать пачку свойств
+Позволяет переиспользовать пачку свойств, избежать дублирования кода.
+Скобки не обязательны пока, в будущих релизах обяжут.
+Миксин, определённый со скобками, не появится в итоговом CSS, если миксин не использован.
 
 ```
 .bordered {
@@ -194,3 +196,85 @@ nav ul {
   &:extend(.inline);
 }
 ```
+
+## Merge
+
+`+` или `+_` после свойства для объединения правил, плюс - через запятую, плюс с андерскором - через пробел.
+
+```
+.mixin() {
+  box-shadow+: inset 0 0 10px #555;
+}
+.myclass {
+  .mixin();
+  box-shadow+: 0 0 20px black;
+}
+
+// output
+  box-shadow: inset 0 0 10px #555, 0 0 20px black;
+```
+
+## Detached Rulesets
+
+По сути та же переменная, но содержит набор правил.
+
+```
+// declare detached ruleset
+@detached-ruleset: {
+  background: red;
+}; // semi-colon is optional in 3.5.0+
+
+// use detached ruleset
+.top {
+  @detached-ruleset(); 
+}
+```
+
+Rulesets можно передать в миксин как параметр:
+```
+.mixin(@rules) {
+  @media screen and (min-width: 1200px) { @rules(); }
+  html.lt-ie9 &                         { @rules(); }
+}
+
+header {
+  background-color: blue;
+
+  .mixin({
+    background-color: red;
+  });
+}
+```
+
+## Plugins
+
+Less позволяет использовать js-код в .less файлах через директиву @plugin.
+Как работает:
+1. создаем js файл (в той же папке)
+```
+// my-plugin.js
+registerPlugin({
+  install: function(less, pluginManager, functions) {
+    // Добавляем новую функцию 'pi'
+    functions.add('pi', function() { // function.add() может быть сколько угодно 
+      return Math.PI;
+    });
+  }
+});
+```
+2. используем в файле стиля:
+```
+@plugin "my-plugin";
+
+.circle {
+  width: pi() * 10px; // 31.41592653589793px
+}
+
+// или импортировать в отдельный класс
+.shape {
+  @plugin "my-plugin";
+  width: pi() * 10px;
+}
+```
+
+Если нужна грязная функция - после операции `return false`
