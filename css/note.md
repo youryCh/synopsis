@@ -75,4 +75,49 @@ cqi можно использовать для font-size, чтобы разме�
 для таблиц).
 ___
 
+## Auto
+Margin (flex items too):
+ - `margin: auto;` - позиционерует элемент по центру
+ - `margin: 0 auto;` - горизонтальное центрирование
+ - `margin: auto 0;` - вертикальное центрирование
+ - `margin-left: auto;` - максимально сместит в противоположную сторону; также для всех направлений
 
+Absolute positioning:
+```
+.wrapper {
+    position: relative;
+}
+
+.item {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+}
+```
+`left: auto;` - сбросит left до изначального
+
+Width:
+В отличии от 100%, auto ширина займёт всё доступное пространство родителя С УЧЁТОМ MARGIN + BORDER
+
+Flex:
+`flex: auto;` - тоже что `flex: 1 1 auto;` - элемент занимает доступное пространство
+```
+.wrapper {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.item {
+    width: 120px;
+    height: 500px;
+}
+
+.item-1 {
+    flex: auto;
+}
+```
+
+`overflow-y: auto;` - выводит скролл, если высота контента привышает высоту элемента
