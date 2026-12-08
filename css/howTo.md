@@ -28,3 +28,5 @@ ___
 ## Про селекторы
 `.class1.class2 {}` - селектор найдёт элемент вида `<div class="class1 class2">`
 `.class1 .class2 {}` - .class2 вложен в .class1 `<div class="class1"><span class="class2" /></div>; уровень вложенности может быть любой`
+`.class1 > .class2 {}` - class2 должен быть непосредствееным потомком class1
+___
